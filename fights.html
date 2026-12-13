@@ -543,7 +543,7 @@
         names.textContent = (f.fighter1 || "Участник 1") + " VS " + (f.fighter2 || "Участник 2");
         const details = document.createElement("div");
         details.className = "fight-details";
-        details.textContent = [f.weight, f.event, f.venue].filter(Boolean).join(" · ") || "Подробности уточняются";
+        details.textContent = [f.weight, f.event, f.venue, f.status === "done" && f.winner ? "Победитель: " + f.winner : "", f.method, f.round ? f.round + " раунд" : ""].filter(Boolean).join(" · ") || "Подробности уточняются";
         info.append(names, details);
 
         const status = document.createElement("span");
