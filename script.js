@@ -1,26 +1,32 @@
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
-menuToggle?.addEventListener("click", () => {
-  mainNav.classList.toggle("open");
-});
+if (menuToggle && mainNav) {
+  menuToggle.setAttribute("aria-controls", "mainNav");
+  menuToggle.setAttribute("aria-expanded", "false");
 
-mainNav?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => mainNav.classList.remove("open"));
-});
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
 
-// Подсветка активного раздела при переходе по странице.
-const sections = [...document.querySelectorAll("main section[id], main article[id]")];
-const navLinks = [...document.querySelectorAll("#mainNav a")];
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach(link => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-      });
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
-  }, { rootMargin: "-25% 0px -65% 0px" });
-  sections.forEach(section => observer.observe(section));
+  });
 }
+
+// Keep the active navigation item tied to the current page,
+// not to whichever content section happens to enter the viewport.
+const currentPath = window.location.pathname.replace(/\/$/, "/index.html");
+const navLinks = document.querySelectorAll("#mainNav a[href]");
+
+navLinks.forEach(link => {
+  const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname;
+  const isCurrent = linkPath === currentPath;
+  link.classList.toggle("active", isCurrent);
+  if (isCurrent) link.setAttribute("aria-current", "page");
+  else link.removeAttribute("aria-current");
+});
