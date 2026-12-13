@@ -473,87 +473,57 @@
   </section>
 
   <main class="container">
-
     <div class="fight-heading">
-      <small>DEMO FIGHT · BOXING 91</small>
-      <h2>БОКСЁР 1 VS БОКСЁР 2</h2>
+      <small id="fightEyebrow">BOXING 91 · FIGHT CARD</small>
+      <h2 id="fightTitle">ЗАГРУЖАЕМ КАРТОЧКУ БОЯ</h2>
     </div>
 
     <section class="fighters">
       <div class="fighter">
-        <div class="avatar">СА</div>
+        <div class="avatar" id="fighter1Avatar">91</div>
         <small>УЧАСТНИК 1</small>
-        <h3>БОКСЁР 1</h3>
-        <p>Профессиональный боксёр</p>
+        <h3 id="fighter1Name">Загрузка…</h3>
+        <p id="fighter1Record">Рекорд не указан</p>
       </div>
-
       <div class="versus">VS</div>
-
       <div class="fighter right">
-        <div class="avatar">ДБ</div>
+        <div class="avatar" id="fighter2Avatar">91</div>
         <small>УЧАСТНИК 2</small>
-        <h3>БОКСЁР 2</h3>
-        <p>Профессиональный боксёр</p>
+        <h3 id="fighter2Name">Загрузка…</h3>
+        <p id="fighter2Record">Рекорд не указан</p>
       </div>
     </section>
 
     <section class="fight-info">
-      <div class="info-box">
-        <small>Формат</small>
-        <strong>Профи-бокс</strong>
-      </div>
-      <div class="info-box">
-        <small>Категория</small>
-        <strong>Полутяжёлый вес</strong>
-      </div>
-      <div class="info-box">
-        <small>Статус страницы</small>
-        <strong>DEMO</strong>
-      </div>
-    </section>
-
-    <h2 class="section-title">Видеотрансляция</h2>
-
-    <section class="video-box">
-      <div class="video-screen">
-        <div class="play">▶</div>
-        <h3>ВИДЕО БОЯ ПОКА НЕ ПОДКЛЮЧЕНО</h3>
-        <p>
-          Здесь появится официальная видеозапись или трансляция,
-          когда будет подключён разрешённый источник видео.
-        </p>
-      </div>
-      <div class="video-caption">
-        Видео пока недоступно. Страница является демонстрационной.
-        BOXING 91 не воспроизводит чужие трансляции без разрешения.
-      </div>
-    </section>
-
-    <h2 class="section-title" style="margin-top:40px">Раунды</h2>
-
-    <section class="rounds">
-      <div class="round"><strong>01</strong>Раунд</div>
-      <div class="round"><strong>02</strong>Раунд</div>
-      <div class="round"><strong>03</strong>Раунд</div>
-      <div class="round"><strong>04</strong>Раунд</div>
-      <div class="round"><strong>05</strong>Раунд</div>
-      <div class="round"><strong>06</strong>Раунд</div>
+      <div class="info-box"><small>Дата</small><strong id="fightDate">—</strong></div>
+      <div class="info-box"><small>Категория</small><strong id="fightDivision">—</strong></div>
+      <div class="info-box"><small>Статус</small><strong id="fightStatus">—</strong></div>
     </section>
 
     <section class="description">
-      <h3>О поединке</h3>
-      <p>
-        Эта страница показывает структуру карточки боя. Информация о
-        результате, точной дате, судьях и статистике будет добавлена
-        после подключения проверенных данных.
-      </p>
+      <h3>Информация о поединке</h3>
+      <p id="fightMeta">Подробности загружаются из подтверждённой записи.</p>
+      <p id="fightResult"></p>
+      <a id="fightSource" class="btn" href="fights.html" target="_blank" rel="noopener noreferrer">Источник данных</a>
+    </section>
+
+    <h2 class="section-title" style="margin-top:40px">Раунды</h2>
+    <section class="rounds" id="roundList"><p>Количество раундов будет показано, если оно опубликовано источником.</p></section>
+
+    <h2 class="section-title" style="margin-top:40px">Видеотрансляция</h2>
+    <section class="video-box">
+      <div class="video-screen">
+        <div class="play">▶</div>
+        <h3>ОФИЦИАЛЬНОЕ ВИДЕО НЕ ПОДКЛЮЧЕНО</h3>
+        <p>Ссылки на просмотр добавляются только при подтверждении правообладателя.</p>
+      </div>
+      <div class="video-caption">BOXING 91 не размещает пиратские трансляции и не воспроизводит чужие видео без разрешения.</div>
     </section>
 
     <div class="actions">
       <a class="btn" href="fights.html">← Все бои</a>
       <a class="btn secondary" href="index.html">На главную</a>
     </div>
-
   </main>
 
   <footer>
@@ -564,6 +534,102 @@
     document.getElementById("menuBtn").addEventListener("click", () => {
       document.getElementById("nav").classList.toggle("open");
     });
+  </script>
+
+  <script>
+    const menuButton = document.getElementById("menuBtn");
+    const nav = document.getElementById("nav");
+    menuButton?.addEventListener("click", () => nav?.classList.toggle("open"));
+
+    const params = new URLSearchParams(window.location.search);
+    const fightId = params.get("id");
+    const setText = (id, value) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value || "—";
+    };
+    const initials = name => String(name || "91").trim().split(/\\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+
+    function showMissing(message) {
+      setText("fightEyebrow", "BOXING 91 · FIGHT CENTER");
+      setText("fightTitle", message);
+      setText("fightMeta", "Вернись в расписание и выбери конкретный поединок.");
+      setText("fighter1Name", "Не выбран");
+      setText("fighter2Name", "Не выбран");
+      setText("fightStatus", "Нет данных");
+      setText("fightSource", "Открыть расписание");
+      document.getElementById("fightSource")?.setAttribute("href", "fights.html");
+    }
+
+    if (!fightId) {
+      showMissing("ВЫБЕРИ ПОЕДИНОК");
+    } else {
+      fetch("data/fights.json")
+        .then(response => {
+          if (!response.ok) throw new Error("Не удалось загрузить базу боёв");
+          return response.json();
+        })
+        .then(data => {
+          const fight = (Array.isArray(data.fights) ? data.fights : [])
+            .find(item => String(item.id) === fightId);
+          if (!fight) {
+            showMissing("ПОЕДИНОК НЕ НАЙДЕН");
+            return;
+          }
+
+          const date = fight.date ? new Date(fight.date + "T00:00:00Z") : null;
+          const formattedDate = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+            : "Дата уточняется";
+          const divisions = {
+            hea:"Тяжёлый вес", cru:"Крузервейт", brid:"Бриджервейт",
+            l_heavy:"Полутяжёлый вес", smw:"Второй средний вес", mid:"Средний вес",
+            l_mid:"Первый средний вес", wel:"Полусредний вес", l_wel:"Первый полусредний вес",
+            light:"Лёгкий вес", s_light:"Первый лёгкий вес", fea:"Полулёгкий вес",
+            s_fea:"Второй полулёгкий вес", bant:"Легчайший вес", fly:"Наилегчайший вес",
+            w_min:"Минимальный вес"
+          };
+          const status = fight.status === "done" ? "Завершён" : fight.status === "live" ? "В эфире" : "Предстоящий";
+
+          setText("fightEyebrow", "BOXING 91 · " + (fight.event || "FIGHT CARD"));
+          setText("fightTitle", (fight.fighter1 || "Боксёр 1") + " VS " + (fight.fighter2 || "Боксёр 2"));
+          setText("fighter1Name", fight.fighter1);
+          setText("fighter2Name", fight.fighter2);
+          setText("fighter1Avatar", initials(fight.fighter1));
+          setText("fighter2Avatar", initials(fight.fighter2));
+          setText("fighter1Record", fight.record1 ? "Рекорд: " + fight.record1 : "Рекорд не указан");
+          setText("fighter2Record", fight.record2 ? "Рекорд: " + fight.record2 : "Рекорд не указан");
+          setText("fightDate", formattedDate);
+          setText("fightDivision", divisions[fight.weight] || fight.weight || "Не указана");
+          setText("fightStatus", status);
+          setText("fightMeta", [fight.event, fight.venue, fight.rounds ? fight.rounds + " раундов" : ""].filter(Boolean).join(" · ") || "Дополнительные сведения не опубликованы.");
+          setText("fightResult", fight.status === "done" ? [
+            fight.winner ? "Победитель: " + fight.winner : "",
+            fight.method || "",
+            fight.round ? "Раунд: " + fight.round : ""
+          ].filter(Boolean).join(" · ") : "");
+          const source = document.getElementById("fightSource");
+          if (source && fight.source_url) source.href = fight.source_url;
+
+          const roundList = document.getElementById("roundList");
+          roundList.replaceChildren();
+          const totalRounds = Number(fight.rounds || fight.round || 0);
+          if (totalRounds > 0 && totalRounds <= 15) {
+            for (let i = 1; i <= totalRounds; i++) {
+              const item = document.createElement("div");
+              item.className = "round";
+              const number = document.createElement("strong");
+              number.textContent = String(i).padStart(2, "0");
+              item.append(number, document.createTextNode("Раунд"));
+              roundList.append(item);
+            }
+          } else {
+            const note = document.createElement("p");
+            note.textContent = "Количество раундов не указано в источнике.";
+            roundList.append(note);
+          }
+        })
+        .catch(() => showMissing("НЕ УДАЛОСЬ ЗАГРУЗИТЬ БОЙ"));
+    }
   </script>
 </body>
 </html>
