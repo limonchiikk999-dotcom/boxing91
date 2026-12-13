@@ -497,73 +497,7 @@
         <button class="filter" data-filter="done">Завершённые</button>
       </div>
 
-      <div class="fight-list" id="fightList">
-
-        <article class="fight-card" data-status="upcoming">
-          <div class="fight-date">
-            <strong>15</strong>
-            <small>Дата уточняется</small>
-          </div>
-          <div>
-            <div class="fighters">БОКСЁР A <span>VS</span> БОКСЁР B</div>
-            <div class="fight-details">
-              Весовая категория: уточняется<br>
-              Турнир: демонстрационный поединок
-            </div>
-          </div>
-          <span class="status">Предстоящий</span>
-        </article>
-
-        <article class="fight-card" data-status="upcoming">
-          <div class="fight-date">
-            <strong>22</strong>
-            <small>Дата уточняется</small>
-          </div>
-          <div>
-            <div class="fighters">БОКСЁР C <span>VS</span> БОКСЁР D</div>
-            <div class="fight-details">
-              Весовая категория: уточняется<br>
-              Турнир: демонстрационный поединок
-            </div>
-          </div>
-          <span class="status">Предстоящий</span>
-        </article>
-
-        <article class="fight-card" data-status="done">
-          <div class="fight-date">
-            <strong>—</strong>
-            <small>Архив</small>
-          </div>
-          <div>
-            <div class="fighters">БОКСЁР E <span>VS</span> БОКСЁР F</div>
-            <div class="fight-details">
-              Результат: демонстрационный пример<br>
-              Статистика не является официальной
-            </div>
-          </div>
-          <span class="status done">Завершён</span>
-        </article>
-
-        <article class="fight-card" data-status="done">
-          <div class="fight-date">
-            <strong>—</strong>
-            <small>Архив</small>
-          </div>
-          <div>
-            <div class="fighters">БОКСЁР G <span>VS</span> БОКСЁР H</div>
-            <div class="fight-details">
-              Результат: демонстрационный пример<br>
-              Статистика не является официальной
-            </div>
-          </div>
-          <span class="status done">Завершён</span>
-        </article>
-
-      </div>
-
-      <div class="empty" id="empty">
-        В этой категории пока нет поединков.
-      </div>
+      <div class="fight-list" id="fightList"><div class="notice" id="dataNotice">Загружаем расписание…</div></div><div class="empty" id="empty">В этой категории пока нет подтверждённых поединков.</div>
 
       <div class="notice">
         Внимание: текущие поединки являются демонстрационными.
@@ -580,6 +514,38 @@
 
   <script>
     const filters = document.querySelectorAll(".filter");
+    const list = document.getElementById("fightList");
+    const empty = document.getElementById("empty");
+    let fights = [];
+    function renderFights(filter="all") {
+      list.innerHTML = "";
+      const visible = fights.filter(f => filter==="all" || f.status===filter);
+      visible.forEach(f => {
+        const card=document.createElement("article"); card.className="fight-card";
+        const date=document.createElement("div"); date.className="fight-date";
+        const dt=f.date ? new Date(f.date+"T00:00:00Z") : null;
+        date.innerHTML="<strong>"+(dt&&!Number.isNaN(dt.getTime())?dt.toLocaleDateString('ru-RU',{day:'2-digit',month:'short',timeZone:'UTC'}):"—")+"</strong><small>"+(f.date?"Дата боя":"Дата уточняется")+"</small>";
+        const info=document.createElement("div");
+        const names=document.createElement("div"); names.className="fighters"; names.textContent=(f.fighter1||"Участник 1")+" VS "+(f.fighter2||"Участник 2");
+        const details=document.createElement("div"); details.className="fight-details"; details.textContent=[f.weight,f.event,f.venue].filter(Boolean).join(" · ")||"Подробности уточняются";
+        info.append(names,details);
+        const status=document.createElement("span"); status.className="status "+(f.status==="done"?"done":f.status==="live"?"live":""); status.textContent=f.status==="done"?"Завершён":f.status==="live"?"В эфире":"Предстоящий";
+        card.append(date,info,status); list.append(card);
+      });
+      empty.style.display=visible.length?"none":"block";
+    }
+    fetch("data/fights.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(data=>{
+      fights=Array.isArray(data.fights)?data.fights:[];
+      renderFights(document.querySelector(".filter.active")?.dataset.filter||"all");
+      if(!fights.length){const n=document.createElement("div");n.className="notice";n.textContent="Подтверждённое расписание пока не подключено. Демонстрационные бои не выдаются за реальные.";list.append(n);}
+    }).catch(()=>{list.innerHTML='<div class="notice">Не удалось загрузить data/fights.json. Проверьте подключение и путь к файлу.</div>';});
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => item.classList.remove("active"));
+        button.classList.add("active"); renderFights(button.dataset.filter);
+      });
+    });
+    document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
     const cards = document.querySelectorAll(".fight-card");
     const empty = document.getElementById("empty");
 
