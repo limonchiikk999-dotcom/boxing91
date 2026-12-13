@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Бои | BOXING 91</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #e51b2b;
+      --gold: #d7ad55;
+      --bg: #080808;
+      --panel: #121212;
+      --muted: #929292;
+      --border: rgba(215,173,85,.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: Inter, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-line {
+      height: 4px;
+      background: linear-gradient(90deg, #85000b, var(--red), var(--gold));
+    }
+
+    header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: #0c0c0c;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font: 700 29px Oswald, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #aaa;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: transparent;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 75px 7% 55px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1800&q=85")
+        center 35% / cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font: 700 clamp(42px, 7vw, 76px) Oswald, sans-serif;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #aaa;
+      margin-top: 20px;
+      max-width: 550px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 45px 25px 80px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 25px;
+      font: 600 27px Oswald, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 28px;
+      background: var(--red);
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      background: linear-gradient(135deg, #191313, #101010 65%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 55px;
+    }
+
+    .featured-image {
+      min-height: 320px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.2), transparent),
+        url("https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=1100&q=85")
+        center / cover;
+    }
+
+    .featured-info {
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .featured-info h2 {
+      font: 600 36px Oswald, sans-serif;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .versus {
+      color: var(--red);
+      font-size: 19px;
+      font-weight: 900;
+      margin: 12px 0;
+    }
+
+    .fight-meta {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 2;
+      margin: 12px 0 22px;
+    }
+
+    .gold-btn {
+      display: inline-block;
+      width: fit-content;
+      background: var(--gold);
+      color: #080808;
+      padding: 13px 22px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 0;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .gold-btn:hover {
+      background: #f0cc78;
+      transform: translateY(-2px);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      background: #151515;
+      border: 1px solid #292929;
+      color: #aaa;
+      padding: 11px 18px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+
+    .fight-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .fight-card {
+      display: grid;
+      grid-template-columns: 125px 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid #242424;
+      border-radius: 5px;
+      transition: .2s;
+    }
+
+    .fight-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .fight-date {
+      text-align: center;
+      border-right: 1px solid #333;
+      padding-right: 15px;
+    }
+
+    .fight-date strong {
+      display: block;
+      font: 600 28px Oswald, sans-serif;
+      color: var(--gold);
+    }
+
+    .fight-date small {
+      color: #888;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .fighters {
+      font: 600 21px Oswald, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .fighters span {
+      color: var(--red);
+      padding: 0 8px;
+    }
+
+    .fight-details {
+      color: #888;
+      font-size: 11px;
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .status {
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status.done {
+      color: #aaa;
+      border-color: #444;
+    }
+
+    .status.live {
+      color: #fff;
+      background: #b90018;
+      border-color: #b90018;
+    }
+
+    .empty {
+      display: none;
+      color: #888;
+      text-align: center;
+      padding: 35px;
+      border: 1px dashed #333;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 15px;
+      color: #888;
+      font-size: 11px;
+      line-height: 1.6;
+      border-left: 3px solid var(--gold);
+      background: #111;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 7%;
+      text-align: center;
+      color: #666;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 800px) {
+      header {
+        padding: 0 5%;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 77px;
+        left: 0;
+        right: 0;
+        background: #0c0c0c;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 60px 6% 45px;
+      }
+
+      .featured {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-image {
+        min-height: 220px;
+      }
+
+      .featured-info {
+        padding: 25px;
+      }
+
+      .fight-card {
+        grid-template-columns: 75px 1fr;
+        gap: 14px;
+        padding: 16px 12px;
+      }
+
+      .fight-date strong {
+        font-size: 23px;
+      }
+
+      .fighters {
+        font-size: 17px;
+      }
+
+      .fight-card > .status {
+        grid-column: 2;
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .fighters {
+        font-size: 15px;
+      }
+
+      .featured-info h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <header>
+    <a class="logo" href="index.html">BOXING <span>91</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+
+    <nav id="nav">
+      <a href="index.html">Главная</a>
+      <a href="fights.html" class="active">Бои</a>
+      <a href="boxers.html">Боксёры</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Тренировки</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="media.html">Медиа</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">BOXING 91 · Fight Center</div>
+    <h1>МИР <span>БОКСА</span></h1>
+    <p>
+      Главные поединки, предстоящие встречи и результаты.
+      Следи за событиями профессионального бокса в одном месте.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <h2 class="section-title">Главный бой</h2>
+
+    <section class="featured">
+      <div class="featured-image"></div>
+
+      <div class="featured-info">
+        <span class="tag">Главное событие · DEMO</span>
+        <h2>ЧЕМПИОНСКИЙ<br>ПОЕДИНОК</h2>
+        <div class="versus">FIGHT NIGHT</div>
+        <div class="fight-meta">
+          Формат: профессиональный бокс<br>
+          Статус: демонстрационный блок<br>
+          Дата: уточняется
+        </div>
+        <a href="#schedule" class="gold-btn">Смотреть расписание</a>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2 class="section-title">Расписание боёв</h2>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">Все бои</button>
+        <button class="filter" data-filter="upcoming">Предстоящие</button>
+        <button class="filter" data-filter="done">Завершённые</button>
+      </div>
+
+      <div class="fight-list" id="fightList">
+
+        <article class="fight-card" data-status="upcoming">
+          <div class="fight-date">
+            <strong>15</strong>
+            <small>Дата уточняется</small>
+          </div>
+          <div>
+            <div class="fighters">БОКСЁР A <span>VS</span> БОКСЁР B</div>
+            <div class="fight-details">
+              Весовая категория: уточняется<br>
+              Турнир: демонстрационный поединок
+            </div>
+          </div>
+          <span class="status">Предстоящий</span>
+        </article>
+
+        <article class="fight-card" data-status="upcoming">
+          <div class="fight-date">
+            <strong>22</strong>
+            <small>Дата уточняется</small>
+          </div>
+          <div>
+            <div class="fighters">БОКСЁР C <span>VS</span> БОКСЁР D</div>
+            <div class="fight-details">
+              Весовая категория: уточняется<br>
+              Турнир: демонстрационный поединок
+            </div>
+          </div>
+          <span class="status">Предстоящий</span>
+        </article>
+
+        <article class="fight-card" data-status="done">
+          <div class="fight-date">
+            <strong>—</strong>
+            <small>Архив</small>
+          </div>
+          <div>
+            <div class="fighters">БОКСЁР E <span>VS</span> БОКСЁР F</div>
+            <div class="fight-details">
+              Результат: демонстрационный пример<br>
+              Статистика не является официальной
+            </div>
+          </div>
+          <span class="status done">Завершён</span>
+        </article>
+
+        <article class="fight-card" data-status="done">
+          <div class="fight-date">
+            <strong>—</strong>
+            <small>Архив</small>
+          </div>
+          <div>
+            <div class="fighters">БОКСЁР G <span>VS</span> БОКСЁР H</div>
+            <div class="fight-details">
+              Результат: демонстрационный пример<br>
+              Статистика не является официальной
+            </div>
+          </div>
+          <span class="status done">Завершён</span>
+        </article>
+
+      </div>
+
+      <div class="empty" id="empty">
+        В этой категории пока нет поединков.
+      </div>
+
+      <div class="notice">
+        Внимание: текущие поединки являются демонстрационными.
+        Реальные даты, результаты и статистика будут добавлены после
+        подключения проверенных источников данных.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 <span>BOXING 91</span> · CHAMPION LEGACY
+  </footer>
+
+  <script>
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".fight-card");
+    const empty = document.getElementById("empty");
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        let visible = 0;
+
+        cards.forEach(card => {
+          const show =
+            filter === "all" ||
+            card.dataset.status === filter;
+
+          card.style.display = show ? "grid" : "none";
+
+          if (show) visible++;
+        });
+
+        empty.style.display = visible ? "none" : "block";
+      });
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("nav").classList.toggle("open");
+    });
+  </script>
+</body>
+  </html>
+  
