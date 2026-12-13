@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -9,13 +10,19 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home"><span class="crown">♛</span><span>BOXING <b>91</b><small>CHAMPION LEGACY</small></span></a>
+    <a class="brand" href="index.html"><span class="crown">♛</span><span>BOXING <b>91</b><small>CHAMPION LEGACY</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
     <nav id="mainNav">
-      <a class="active" href="#home">Главная</a><a href="#fights">Бои</a><a href="#boxers">Боксёры</a>
-      <a href="#tournaments">Турниры</a><a href="#training">Тренировки</a><a href="#stats">Статистика</a><a href="#media">Медиа</a><a href="#about">О нас</a>
+      <a class="active" href="index.html">Главная</a>
+      <a href="fights.html">Бои</a>
+      <a href="boxers.html">Боксёры</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Тренировки</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="media.html">Медиа</a>
+      <a href="about.html">О нас</a>
     </nav>
-    <a class="login" href="#profile">♙ <span>Войти</span></a>
+    <a class="login" href="profile.html">♙ <span>Войти</span></a>
   </header>
 
   <main id="home">
@@ -26,28 +33,45 @@
         <div class="hero-logo">BOXING <em>91</em></div>
         <div class="legacy">CHAMPION LEGACY</div>
         <h1>Бокс — это не просто спорт.<br><i>Это образ жизни.</i></h1>
-        <a class="btn" href="#about">Узнать больше <span>➜</span></a>
+        <a class="btn" href="about.html">Узнать больше <span>➜</span></a>
       </div>
       <div class="hero-side">
-        <a href="#tournaments"><strong>🏆</strong><span>ПРЕСТИЖНЫЕ<br>ТУРНИРЫ</span></a>
-        <a href="#stats"><strong>▥</strong><span>АКТУАЛЬНАЯ<br>СТАТИСТИКА</span></a>
-        <a href="#fights"><strong>▶</strong><span>ЛУЧШИЕ БОИ<br>И ПОВТОРЫ</span></a>
-        <a href="#training"><strong>✊</strong><span>ТРЕНИРОВКИ<br>И СОВЕТЫ</span></a>
+        <a href="tournaments.html"><strong>🏆</strong><span>ПРЕСТИЖНЫЕ<br>ТУРНИРЫ</span></a>
+        <a href="statistics.html"><strong>▥</strong><span>АКТУАЛЬНАЯ<br>СТАТИСТИКА</span></a>
+        <a href="fights.html"><strong>▶</strong><span>ЛУЧШИЕ БОИ<br>И ПОВТОРЫ</span></a>
+        <a href="training.html"><strong>✊</strong><span>ТРЕНИРОВКИ<br>И СОВЕТЫ</span></a>
       </div>
     </section>
 
     <section class="content-grid">
       <article class="panel featured-fight" id="fights">
-        <div class="panel-head"><h2>ГЛАВНЫЙ БОЙ ВЕЧЕРА</h2><a href="#fights">Все бои <b>➜</b></a></div>
+        <div class="panel-head">
+          <h2>ГЛАВНЫЙ БОЙ ВЕЧЕРА</h2>
+          <a href="fights.html">Все бои <b>➜</b></a>
+        </div>
         <div class="fight-body">
-          <div class="fighter fighter-left"><div class="fighter-photo photo-left"></div><div><small>МЕКСИКА</small><h3>САУЛЬ<br>АЛЬВАРЕС</h3></div></div>
-          <div class="versus"><b>VS</b><small>ЦЕНТРАЛЬНЫЙ БОЙ</small><span>21 ДЕКАБРЯ 2025 · ЛАС-ВЕГАС</span><a class="btn small" href="#media">▶ Смотреть бой</a></div>
-          <div class="fighter fighter-right"><div><small>РОССИЯ</small><h3>ДМИТРИЙ<br>БИВОЛ</h3></div><div class="fighter-photo photo-right"></div></div>
+          <div class="fighter fighter-left">
+            <div class="fighter-photo photo-left"></div>
+            <div><small>МЕКСИКА</small><h3>САУЛЬ<br>АЛЬВАРЕС</h3></div>
+          </div>
+          <div class="versus">
+            <b>VS</b>
+            <small>ЦЕНТРАЛЬНЫЙ БОЙ</small>
+            <span>21 ДЕКАБРЯ 2025 · ЛАС-ВЕГАС</span>
+            <a class="btn small" href="fight.html">▶ Смотреть бой</a>
+          </div>
+          <div class="fighter fighter-right">
+            <div><small>РОССИЯ</small><h3>ДМИТРИЙ<br>БИВОЛ</h3></div>
+            <div class="fighter-photo photo-right"></div>
+          </div>
         </div>
       </article>
 
       <article class="panel" id="boxers">
-        <div class="panel-head"><h2>ТОП БОКСЁРЫ</h2><a href="#boxers">Все рейтинги ➜</a></div>
+        <div class="panel-head">
+          <h2>ТОП БОКСЁРЫ</h2>
+          <a href="rankings.html">Все рейтинги ➜</a>
+        </div>
         <div class="ranking">
           <div><b>1</b><span class="avatar">СА</span><strong>Сауль Альварес</strong><i>🇲🇽</i><small>62-2-2</small></div>
           <div><b>2</b><span class="avatar">ДБ</span><strong>Дмитрий Бивол</strong><i>🇷🇺</i><small>24-1-0</small></div>
@@ -58,24 +82,65 @@
       </article>
 
       <article class="panel tournament" id="tournaments">
-        <div class="panel-head"><h2>ТУРНИРЫ</h2><a href="#tournaments">Все турниры ➜</a></div>
-        <div class="tournament-body"><div class="belt">WBC<br><small>WORLD CHAMPION</small></div><div><h3>WBC WORLD<br>CHAMPIONSHIP</h3><p>📅 15.12.2025</p><a class="btn small gold" href="#tournaments">Узнать больше</a></div></div>
+        <div class="panel-head">
+          <h2>ТУРНИРЫ</h2>
+          <a href="tournaments.html">Все турниры ➜</a>
+        </div>
+        <div class="tournament-body">
+          <div class="belt">WBC<br><small>WORLD CHAMPION</small></div>
+          <div>
+            <h3>WBC WORLD<br>CHAMPIONSHIP</h3>
+            <p>📅 15.12.2025</p>
+            <a class="btn small gold" href="tournaments.html">Узнать больше</a>
+          </div>
+        </div>
       </article>
 
       <article class="panel training" id="training">
-        <div class="panel-head"><h2>ТРЕНИРОВКИ</h2><a href="#training">Все программы ➜</a></div>
-        <div class="training-body"><div class="training-image"></div><ul><li>Техника ударов</li><li>Физическая подготовка</li><li>Боксёрский стиль</li><li>Советы от чемпионов</li></ul><a class="btn small" href="#training">Начать тренировку</a></div>
+        <div class="panel-head">
+          <h2>ТРЕНИРОВКИ</h2>
+          <a href="training.html">Все программы ➜</a>
+        </div>
+        <div class="training-body">
+          <div class="training-image"></div>
+          <ul>
+            <li>Техника ударов</li>
+            <li>Физическая подготовка</li>
+            <li>Боксёрский стиль</li>
+            <li>Советы от чемпионов</li>
+          </ul>
+          <a class="btn small" href="training.html">Начать тренировку</a>
+        </div>
       </article>
 
       <article class="panel stats" id="stats">
-        <div class="panel-head"><h2>СТАТИСТИКА</h2><a href="#stats">Вся статистика ➜</a></div>
-        <div class="stats-row"><div><b>🥊</b><strong>432</strong><small>Боя за год</small></div><div><b>🏆</b><strong>97%</strong><small>Побед</small></div><div><b>★</b><strong>42</strong><small>Чемпиона мира</small></div></div>
+        <div class="panel-head">
+          <h2>СТАТИСТИКА</h2>
+          <a href="statistics.html">Вся статистика ➜</a>
+        </div>
+        <div class="stats-row">
+          <div><b>🥊</b><strong>432</strong><small>Боя за год</small></div>
+          <div><b>🏆</b><strong>97%</strong><small>Побед</small></div>
+          <div><b>★</b><strong>42</strong><small>Чемпиона мира</small></div>
+        </div>
       </article>
     </section>
 
-    <section class="quote" id="about"><b>“</b><span>Настоящий чемпион — тот, кто никогда не сдаётся.</span><i>BOXING 91</i></section>
+    <section class="quote" id="about">
+      <b>“</b>
+      <span>Настоящий чемпион — тот, кто никогда не сдаётся.</span>
+      <i>BOXING 91</i>
+    </section>
   </main>
-  <footer id="media"><span>♛ BOXING 91 · CHAMPION LEGACY</span><span>Бокс. Характер. Наследие.</span><a id="profile" href="#home">Наверх ↑</a></footer>
+
+  <footer>
+    <span>♛ BOXING 91 · CHAMPION LEGACY</span>
+    <span>Бокс. Характер. Наследие.</span>
+    <a href="profile.html">Профиль</a>
+    <a href="media.html">Медиа</a>
+    <a href="index.html">Наверх ↑</a>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
